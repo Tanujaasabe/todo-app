@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Show Todos</title>
+</head>
+
+<body>
+
+    <h2>All Todos</h2>
+
+    <% todos.forEach(todo => { %>
+
+        <div style="border:1px solid black; padding:10px; margin:10px; width:300px;background-color: aqua;">
+
+            <p>Name:
+                <%= todo.name %>
+            </p>
+            <p>Msg:
+                <%= todo.msg %>
+            </p>
+
+
+            <!-- EDIT BUTTON MUST BE INSIDE LOOP -->
+            <div style="display: flex;">
+                <form action="/edit/<%= todo._id %>" method="GET">
+                    <button type="submit">Edit</button>
+                </form>
+
+                <form action="/delete/<%= todo._id %>" method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
+        </div>
+
+        <% }) %>
+
+</body>
+
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Todo</title>
+</head>
+
+<body>
+
+    <h2>Edit Todo</h2>
+
+    <form action="/update/<%= todo._id %>" method="POST">
+
+        <input type="text" name="name" value="<%= todo.name %>" required>
+        <br><br>
+
+        <input type="text" name="msg" value="<%= todo.msg %>">
+        <br><br>
+
+        <br>
+
+        <button type="submit">Update</button>
+
+    </form>
+
+
+</body>
+
+</html>
